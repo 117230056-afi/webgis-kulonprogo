@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Input Wisata Kulon Progo</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f4f1; padding: 40px; display: flex; justify-content: center; }
+        .container { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 450px; }
+        h2 { color: #1e4d2b; margin-top: 0; margin-bottom: 5px; font-size: 24px; }
+        .subtitle { color: #666; font-size: 14px; margin-bottom: 25px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; color: #333; font-size: 14px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 14px; transition: all 0.3s; }
+        input:focus { border-color: #2e8b57; outline: none; box-shadow: 0 0 8px rgba(46,139,87,0.2); }
+        button { width: 100%; padding: 14px; background: #2e8b57; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; box-shadow: 0 4px 10px rgba(46,139,87,0.3); transition: all 0.3s; }
+        button:hover { background: #1e4d2b; transform: translateY(-1px); }
+        .back-link { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; }
+        .back-link:hover { color: #1e4d2b; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌳 Panel Dashboard Admin</h2>
+    <div class="subtitle">Input Titik Geospasial Wisata Alam Kulon Progo</div>
+    
+    <div class="form-group">
+        <label>Nama Destinasi Wisata</label>
+        <input type="text" id="nama" placeholder="Contoh: Waduk Sermo">
+    </div>
+    <div class="form-group">
+        <label>Latitude (Garis Lintang)</label>
+        <input type="text" id="lat" placeholder="Contoh: -7.8282">
+    </div>
+    <div class="form-group">
+        <label>Longitude (Garis Bujur)</label>
+        <input type="text" id="lng" placeholder="Contoh: 110.1186">
+    </div>
+    <div class="form-group">
+        <label>Deskripsi Singkat Objek Wisata</label>
+        <input type="text" id="info" placeholder="Contoh: Wisata waduk asri dan area berkemah">
+    </div>
+    
+    <button onclick="simpanData()">🚀 Simpan ke Basis Data</button>
+    <a href="index.html" class="back-link">← Kembali ke Peta Utama</a>
+</div>
+
+<script>
+    if(localStorage.getItem("isAdmin") !== "true") {
+        alert("Akses ditolak! Silakan login terlebih dahulu.");
+        window.location.href = "login.html";
+    }
+
+    function simpanData() {
+        const nama = document.getElementById('nama').value;
+        const lat = document.getElementById('lat').value;
+        const lng = document.getElementById('lng').value;
+        const info = document.getElementById('info').value;
+
+        if (!nama || !lat || !lng) {
+            alert("Harap isi Nama, Latitude, dan Longitude!");
+            return;
+        }
+
+        fetch('/api/lokasi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nama, lat, lng, info })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message);
+            if(data.success) {
+                window.location.href = "index.html";
+            }
+        });
+    }
+</script>
+</body>
+</html>
